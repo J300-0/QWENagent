@@ -4,9 +4,34 @@ A Chrome/Edge extension that summarizes the page you are reading and answers que
 
 It started from DataCamp's [Qwen-Agent tutorial](https://www.datacamp.com/tutorial/qwen-agent).
 
+## How it works
+
+```mermaid
+flowchart TD
+    popup["Extension popup<br/>reads the page text"] --> server["FastAPI server<br/>backend/app.py"]
+    server -->|"Summarize"| long{"Longer than<br/>2,000 tokens?"}
+    server -->|"Ask"| first["Search the page<br/>with the question"]
+
+    subgraph summary["Summary"]
+        long -->|"Yes"| split["Split into sections"]
+        split --> notes["Agent summarizes<br/>each section"]
+        notes -->|"Join the section summaries"| long
+        long -->|"No"| final["Agent writes<br/>the summary"]
+    end
+
+    subgraph question["Page question"]
+        first --> qa["Agent reads the passages,<br/>question and recent chat"]
+        qa --> enough{"Search again?"}
+        enough -->|"Yes"| tool["search_page tool<br/>with new keywords"]
+        tool --> qa
+        enough -->|"No"| answer["Agent writes<br/>the answer"]
+    end
+
+    final --> stream["Text streams back<br/>to the popup"]
+    answer --> stream
 ```
-popup (extension/) -> FastAPI server (backend/app.py) -> Qwen-Agent (backend/agent.py) -> Ollama
-```
+
+Every agent step is a Qwen-Agent `Assistant` calling the model you picked in Ollama.
 
 ## Run it
 
