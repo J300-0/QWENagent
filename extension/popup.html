@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Qwen Web Summarizer</title>
+    <style>
+      body { width: 480px; margin: 0; padding: 16px; font: 14px/1.5 system-ui, sans-serif; color: #1c2430; background: #fff; }
+      header, form { display: flex; gap: 8px; }
+      select, input { flex: 1; min-width: 0; }
+      select, input, button { font: inherit; padding: 6px 10px; border: 1px solid #b8c0cc; border-radius: 6px; }
+      button { background: #4b3fd1; border-color: #4b3fd1; color: #fff; cursor: pointer; }
+      button:disabled { opacity: 0.5; cursor: default; }
+      #log { max-height: 380px; overflow-y: auto; margin: 12px 0; }
+      #log p { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+      #log .question { font-weight: 600; }
+      #log .note { color: #5c6675; font-size: 12px; }
+      #log .error { color: #b3261e; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <select id="model" aria-label="Model"></select>
+      <button id="summarize">Summarize</button>
+    </header>
+    <div id="log" aria-live="polite"></div>
+    <form id="ask">
+      <input id="question" placeholder="Ask about this page" aria-label="Question" required />
+      <button>Ask</button>
+    </form>
+    <script src="popup.js"></script>
+  </body>
+</html>
